@@ -1,0 +1,256 @@
+// Article typography
+.prose {
+  @apply text-gray-900 dark:text-slate-100;
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold text-gray-900 dark:text-slate-100;
+    scroll-margin-top: 6rem; // For anchor links
+  }
+  
+  h1 { @apply text-4xl mb-6 mt-8; }
+  h2 { @apply text-3xl mb-5 mt-8 border-b-2 border-gray-200 dark:border-slate-600 pb-2; }
+  h3 { @apply text-2xl mb-4 mt-6; }
+  h4 { @apply text-xl mb-3 mt-5; }
+  
+  p {
+    @apply text-gray-700 dark:text-slate-300 leading-relaxed mb-4;
+    font-size: 1.1rem;
+    line-height: 1.8;
+  }
+  
+  a {
+    @apply text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 underline;
+    transition: color 0.2s ease;
+  }
+  
+  ul, ol {
+    @apply mb-6 pl-6;
+    
+    li {
+      @apply mb-2 text-gray-700 dark:text-slate-300;
+    }
+  }
+  
+  ul {
+    @apply list-disc;
+  }
+  
+  ol {
+    @apply list-decimal;
+  }
+  
+  blockquote {
+    @apply border-l-4 border-blue-500 pl-6 py-4 my-6 bg-blue-50 dark:bg-slate-700 italic;
+    
+    p {
+      @apply text-gray-800 dark:text-slate-200 mb-0;
+    }
+  }
+  
+  pre {
+    @apply bg-gray-900 dark:bg-slate-800 text-gray-100 p-6 rounded-xl overflow-x-auto mb-6;
+    font-family: 'Fira Code', 'Consolas', monospace;
+    
+    code {
+      @apply text-gray-100;
+      background: none;
+      padding: 0;
+    }
+  }
+  
+  code {
+    @apply bg-gray-100 dark:bg-slate-700 text-gray-800 dark:text-slate-200 px-2 py-1 rounded text-sm;
+    font-family: 'Fira Code', 'Consolas', monospace;
+  }
+  
+  img {
+    @apply rounded-xl shadow-lg mb-6 w-full;
+  }
+  
+  table {
+    @apply w-full border-collapse border border-gray-300 dark:border-slate-600 mb-6;
+    
+    th, td {
+      @apply border border-gray-300 dark:border-slate-600 px-4 py-2;
+    }
+    
+    th {
+      @apply bg-gray-100 dark:bg-slate-700 font-semibold;
+    }
+  }
+}
+
+// Table of Contents
+.table-of-contents {
+  @apply sticky top-24;
+  
+  a {
+    @apply block py-2 px-4 text-sm text-gray-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 rounded transition-colors duration-200;
+    
+    &.active {
+      @apply text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/20;
+    }
+  }
+}
+
+// Social sharing buttons
+.social-share {
+  .share-button {
+    @apply transition-all duration-300;
+    
+    &:hover {
+      transform: translateY(-2px) scale(1.05);
+    }
+  }
+}
+
+// Author bio section
+.author-bio {
+  position: relative;
+  overflow: hidden;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, 
+      theme('colors.blue.50') 0%, 
+      theme('colors.emerald.50') 100%);
+    opacity: 0.8;
+  }
+  
+  .dark &::before {
+    background: linear-gradient(135deg, 
+      theme('colors.slate.700') 0%, 
+      theme('colors.slate.600') 100%);
+  }
+  
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+// Related posts
+.related-post {
+  @apply transition-all duration-300;
+  
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+// Navigation arrows
+.nav-arrow {
+  @apply transition-transform duration-200;
+}
+
+// Loading states
+.loading-skeleton {
+  @apply animate-pulse;
+  
+  .skeleton-text {
+    @apply bg-gray-300 dark:bg-slate-600 rounded;
+  }
+  
+  .skeleton-image {
+    @apply bg-gray-300 dark:bg-slate-600 rounded-lg;
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+  .prose {
+    h1 { @apply text-3xl; }
+    h2 { @apply text-2xl; }
+    h3 { @apply text-xl; }
+    
+    pre {
+      @apply p-4 text-sm;
+    }
+  }
+  
+  .table-of-contents {
+    @apply static mb-6;
+  }
+}
+
+// Dark mode adjustments
+.dark {
+  .blog-card {
+    @apply bg-slate-700;
+    
+    &:hover {
+      @apply bg-slate-600;
+    }
+  }
+  
+  .category-button {
+    &.active {
+      @apply bg-blue-500 text-white;
+    }
+  }
+  
+  .newsletter-input {
+    @apply bg-slate-800 border-slate-600 text-slate-100;
+    
+    &:focus {
+      @apply ring-blue-400 border-transparent;
+    }
+  }
+}
+
+// Print styles
+@media print {
+  .social-share,
+  .table-of-contents,
+  .newsletter-gradient,
+  .related-posts {
+    @apply hidden;
+  }
+  
+  .prose {
+    @apply text-black;
+    
+    a {
+      @apply text-black no-underline;
+      
+      &::after {
+        content: " (" attr(href) ")";
+        font-size: 0.8em;
+        color: #666;
+      }
+    }
+  }
+}
+
+// Focus styles for accessibility
+button:focus,
+a:focus {
+  @apply outline-none ring-2 ring-blue-500 ring-offset-2 ring-offset-white dark:ring-offset-slate-900;
+}
+
+// Smooth scroll behavior
+html {
+  scroll-behavior: smooth;
+}
+
+// Custom scrollbar
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100 dark:bg-slate-700;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-400 dark:bg-slate-500 rounded;
+  
+  &:hover {
+    @apply bg-gray-500 dark:bg-slate-400;
+  }
+}
